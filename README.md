@@ -139,3 +139,5 @@ Settings (`.env`, see `.env.example`): `HF_TOKEN`, `HF_MODEL_TOKEN` (optional, r
    `models.lock` names, and loads TF-IDF from skops files, never pickles.
 
 Contact: [github.com/rationislabs](https://github.com/rationislabs)
+
+This project was built with AI assistance.

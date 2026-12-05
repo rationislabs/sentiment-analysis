@@ -258,3 +258,11 @@ def test_a_label_saved_in_another_tab_survives_a_click_here(data, monkeypatch):
     at.button(key="label-positive").click().run()
     assert not at.exception
     assert len(store.read_gold(data)) == 2
+
+
+def test_trend_chart_has_its_numbers_as_a_table(data):
+    """The line chart is a picture; screen readers and anyone who wants the values get them."""
+    at = start()
+    assert "The chart as a table" in [e.label for e in at.expander]
+    trend = [d.value for d in at.dataframe if d.value.index.name == "day"]
+    assert trend and not trend[0].empty

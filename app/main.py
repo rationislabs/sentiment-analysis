@@ -46,6 +46,10 @@ def render_trends(headlines: pd.DataFrame, status: dict | None) -> None:
             "Daily mean of P(positive) − P(negative) per source: −1 all negative, +1 all positive."
         )
         st.line_chart(t)
+        with st.expander("The chart as a table"):  # the values, for screen readers too
+            table = t.round(2).rename_axis("day")
+            table.index = table.index.strftime("%Y-%m-%d")
+            st.dataframe(table)
     st.subheader("Last run")
     if status:
         st.caption(f"Run at {status['run_at']}")

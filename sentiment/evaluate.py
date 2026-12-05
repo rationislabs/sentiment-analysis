@@ -63,11 +63,15 @@ def result(model: str, lang: str, split: str, y_true, y_pred) -> Result:
 
 def winner(dev: list[Result]) -> str | None:
     """Highest dev macro-F1; among the models whose interval overlaps the best one's, the
-    cheapest wins. The majority-class floor never wins."""
+    cheapest wins. The majority-class floor never wins, and a model that does not beat it
+    is no winner: the language then keeps its current model."""
     candidates = [r for r in dev if r.model in NAMES]
     if not candidates:
         return None
     best = max(candidates, key=lambda r: r.macro_f1)
+    floor = next((r.macro_f1 for r in dev if r.model == "majority"), None)
+    if floor is not None and best.macro_f1 <= floor:
+        return None
     close = [r for r in candidates if r.ci[0] <= best.ci[1] and best.ci[0] <= r.ci[1]]
     return min(close, key=lambda r: NAMES.index(r.model)).model
 

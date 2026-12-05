@@ -93,3 +93,12 @@ def test_disagreements():
         "distilbert": "positive",
     }
     assert got[0]["gold"] == "positive"
+
+
+def test_no_winner_unless_it_beats_the_majority_floor():
+    """A model no better than "always the most common label" is not chosen; the language
+    keeps its current model (score.write_choice skips None)."""
+    floor = res("majority", 0.30, 0.25, 0.35)
+    assert evaluate.winner([floor, res("tfidf", 0.28, 0.2, 0.36)]) is None
+    assert evaluate.winner([floor, res("tfidf", 0.30, 0.2, 0.36)]) is None
+    assert evaluate.winner([floor, res("tfidf", 0.45, 0.4, 0.5)]) == "tfidf"

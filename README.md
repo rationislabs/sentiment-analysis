@@ -88,8 +88,9 @@ noise, and a model gap smaller than that means nothing.
 **Metrics,** per language: macro-F1 (most headlines are neutral, so accuracy would flatter
 "always neutral"), per-class precision and recall, confusion matrices, and a 95 % bootstrap
 interval (1,000 resamples). **Winner rule:** the highest dev macro-F1; if its interval
-overlaps another model's, the cheaper one wins. `model.yaml` records the winner per language
-and the pipeline follows it.
+overlaps another model's, the cheaper one wins. A model that does not beat the majority floor
+on dev is no winner, and that language keeps its current model. `model.yaml` records the winner
+per language and the pipeline follows it.
 
 Results appear on the dashboard's Models tab and in `metrics.json` once the gold set exists.
 
